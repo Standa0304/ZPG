@@ -5,13 +5,13 @@ Light::Light()
     position = glm::vec3(0.0f, 0.0f, 0.0f);
     color = glm::vec3(1.0f, 1.0f, 1.0f);
 
-    ambientStrength = 0.1f;
-    diffuseStrength = 3.0f;
-    specularStrength = 0.2f;
+    ambientStrength = 0.06f;
+    diffuseStrength = 2.0f;
+    specularStrength = 0.15f;
 
     constantAttenuation = 1.0f;
-    linearAttenuation = 0.09f;
-    quadraticAttenuation = 0.042f;
+    linearAttenuation = 0.14f;
+    quadraticAttenuation = 0.08f;
 }
 
 glm::vec3 Light::getPosition() const

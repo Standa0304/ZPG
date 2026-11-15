@@ -29,8 +29,10 @@
             skybox->draw();
         }
         
+        glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
         for (DrawableObject* object : objects)
         {
+            glStencilFunc(GL_ALWAYS, object->getID(), 0xFF);
             object->draw();
         }
     }
@@ -44,3 +46,37 @@
     {
         return skybox;
     }
+
+    void Scene::removeObjectByID(int id)
+{
+    for (int i = 0; i < objects.size(); i++)
+    {
+        if (objects[i]->getID() == id)
+        {
+            delete objects[i];
+
+            objects.erase(objects.begin() + i);
+
+            std::cout << "Removed" << std::endl;
+
+            return;
+        }
+    }
+}
+
+void Scene::scaleObjectByID(int id)
+{
+    for (int i = 0; i < objects.size(); i++)
+    {
+        if (objects[i]->getID() == id)
+        {
+            glm::mat4 matrix = objects[i]->getModelMatrix();
+
+            matrix = glm::scale(matrix, glm::vec3(1.1f));
+
+            objects[i]->setModelMatrix(matrix);
+
+            return;
+        }
+    }
+}

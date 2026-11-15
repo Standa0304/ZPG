@@ -1,9 +1,11 @@
 #include "DrawableObject.h"
 
 #include <glm/gtc/matrix_transform.hpp>
+static int nextID = 1;
 
 DrawableObject::DrawableObject(Model* model, ShaderProgram* shaderProgram,glm::vec3 position, glm::vec3 scale, float rotationY, Texture* texture)
 {
+    id = nextID++;
     this->model = model;
     this->shaderProgram = shaderProgram;
     this->texture = texture;
@@ -37,4 +39,14 @@ void DrawableObject::draw()
 void DrawableObject::setModelMatrix(glm::mat4 matrix)
 {
     modelMatrix = matrix;
+}
+
+int DrawableObject::getID() const
+{
+    return id;
+}
+
+glm::mat4 DrawableObject::getModelMatrix() const
+{
+    return modelMatrix;
 }

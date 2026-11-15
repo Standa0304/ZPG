@@ -9,6 +9,10 @@ out vec4 FragColor;
 uniform vec3 lightPosition;
 uniform vec3 lightColor;
 
+uniform vec3 spotPosition;
+uniform vec3 spotDir;
+uniform bool flashlightOn;
+
 uniform float ambientStrength;
 uniform float diffuseStrength;
 uniform float specularStrength;
@@ -48,6 +52,44 @@ void main()
     float attenuation = 1.0 / (constantAttenuation + linearAttenuation * distance + quadraticAttenuation * distance * distance);
 
     vec3 result = ambient + (diffuse + specular) * attenuation;
+
+
+    if (flashlightOn)
+    {
+        vec3 spotLightDirection = normalize(spotPosition - worldPosition);
+
+        vec3 directionToFragment = normalize(worldPosition - spotPosition);
+
+        float spot = dot(normalize(spotDir), directionToFragment);
+
+        if (spot > 0.99)
+        {
+            float spotDistance = length(spotPosition - worldPosition);
+
+            float spotDiff = max(dot(normal, spotLightDirection), 0.0);
+
+            vec3 spotDiffuse = diffuseStrength * spotDiff * lightColor * objectColor;
+
+            vec3 spotReflectDirection = reflect(-spotLightDirection, normal);
+
+            float spotSpec = 0.0;
+
+            if (spotDiff > 0.0)
+            {
+                spotSpec = pow(
+                    max(dot(viewDirection, spotReflectDirection), 0.0),
+                    32.0
+                );
+            }
+
+            vec3 spotSpecular = specularStrength * spotSpec * lightColor;
+
+            float spotAttenuation = 1.0 / (constantAttenuation + linearAttenuation * spotDistance + quadraticAttenuation * spotDistance * spotDistance);
+
+            result += (spotDiffuse + spotSpecular) * spotAttenuation;
+        }
+    }
+
 
     FragColor = vec4(result, 1.0);
 }

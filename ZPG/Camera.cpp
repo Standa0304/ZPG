@@ -16,13 +16,7 @@ Camera::Camera(ShaderProgram* shaderProgram)
 
 glm::mat4 Camera::getViewMatrix() const
 {
-    glm::vec3 front;
-
-    front.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
-    front.y = sin(glm::radians(pitch));
-    front.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
-
-    front = glm::normalize(front);
+    glm::vec3 front = getFront();
 
     return glm::lookAt(position, position + front, glm::vec3(0.0f, 1.0f, 0.0f));
 }
@@ -111,4 +105,15 @@ void Camera::rotate(float xOffset, float yOffset)
 glm::vec3 Camera::getPosition() const
 {
     return position;
+}
+
+glm::vec3 Camera::getFront() const
+{
+    glm::vec3 front;
+
+    front.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+    front.y = sin(glm::radians(pitch));
+    front.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+
+    return glm::normalize(front);
 }

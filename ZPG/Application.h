@@ -17,6 +17,23 @@
 #include "Camera.h"
 #include "Light.h"
 #include "Skybox.h"
+#include <vector>
+
+struct LightData
+{
+    glm::vec4 position;
+    glm::vec4 diffuse;
+    glm::vec4 specular;
+};
+
+struct RandomFirefly
+{
+    DrawableObject* object;
+    glm::vec3 position;
+    glm::vec3 direction;
+    float speed;
+    float changeTimer;
+};
 
 class Application {
 public:
@@ -35,6 +52,7 @@ private:
     ShaderProgram* ambientProgram;
     ShaderProgram* lambertProgram;
     ShaderProgram* phongProgram;
+    ShaderProgram* multiphongProgram;
     ShaderProgram* blinnProgram;
     ShaderProgram* kouleProgram;
     ShaderProgram* textureProgram;
@@ -43,10 +61,16 @@ private:
     Camera* camera;
     Light* light;
     Skybox* skybox;
-    DrawableObject* firefly;
+    std::vector<DrawableObject*> fireflies;
+    std::vector<RandomFirefly> randomFireflies;
     DrawableObject* earthObject;
     DrawableObject* moonObject;
+    glm::vec3 pointA;
+    glm::vec3 pointB;
+    int movementPointCount;
+    bool settingMovementPoints;
 
+    GLuint lightUBO;
     bool rightMousePressed;
     double lastMouseX;
     double lastMouseY;
@@ -60,6 +84,9 @@ private:
 
     Scene* currentScene;
 
+    void createLightUBO();
+    void updateLightUBO();
+    void createMovingFirefly();
     static void error_callback(int error, const char* description);
     static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
     static void window_focus_callback(GLFWwindow* window, int focused);

@@ -3,6 +3,7 @@
 #include "DrawableObject.h"
 
 #include <glm/vec3.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 #include <vector>
 #include "Skybox.h"
@@ -24,5 +25,7 @@ public:
 
     void setSkybox(Skybox* skybox);
     Skybox* getSkybox();
+    void removeObjectByID(int id);
+    void scaleObjectByID(int id);
 
 };

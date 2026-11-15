@@ -17,7 +17,8 @@ class Camera
     glm::mat4 getViewMatrix() const;
     glm::mat4 getProjectionMatrix(float aspectRatio) const;
     glm::vec3 getPosition() const;
-
+    glm::vec3 getFront() const;
+    
     void moveForward(float deltaTime);
     void moveBackward(float deltaTime);
     void moveLeft(float deltaTime);

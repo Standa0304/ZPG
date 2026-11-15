@@ -1,8 +1,3 @@
-1. a - Splněno, přidána knihovna stb_image na načítání textury, a oveřená funkčnost textur na modelu fiony a shreka
-b - Splněno, použite více modelů s více texturami
-c - Splněno, přidán skybox, třída skybox, úprava třídy Texture
-
-2. a - Splněno, přídán model učebny a další modely
-b - Splněno, přidána učitelská židle
-c - Splněno, na tabuli vyzobrazeno násobení matic a phonguv osvětlovací model
-d - Splněno, video nahráno na discord
+1. Přidáno použití více světlených zdrojů,  pomoci UBO bufferu. Baterka, světluška, měsíc, svíčka. 
+2. Immplementována baterka, osvětlující určitou část ve směru pohledu hráče, Pomocí smoothstep vyhlazené okraje kuželu světla
+3. Připravena scéna v nočním lese, interaktivní prvky, více světel, snad dostatečně realistický vzhled stromů, keřů, země, nebe

@@ -1,24 +1,18 @@
 /**
  * @file plain.h
+ * @brief Textured plain model
  *
- * @brief Plain model 
- *
- * @details  Command for rendering
- *           glDrawArrays(GL_TRIANGLES, 0, 6);
- *
- * @author Martin Nemec
- *
- * @year 2023
- **/
+ * Vertex format:
+ * position (3) + normal (3) + UV (2) = 8 floats
+ */
 
+const float plain[] = {
+    // position             normal          UV
+     1.0f, 0.0f,  1.0f,    0.0f, 1.0f, 0.0f,    20.0f, 20.0f,
+     1.0f, 0.0f, -1.0f,    0.0f, 1.0f, 0.0f,    20.0f,  0.0f,
+    -1.0f, 0.0f, -1.0f,    0.0f, 1.0f, 0.0f,     0.0f,  0.0f,
 
-const float plain[36] = {
-    1.0f, 0.0f,  1.0f, 0.0f, 1.0f, 0.0f,
-    1.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f,
-   -1.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f,
-
-   -1.0f, 0.0f,  1.0f, 0.0f, 1.0f, 0.0f,
-    1.0f, 0.0f,  1.0f, 0.0f, 1.0f, 0.0f,
-   -1.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f
-
+    -1.0f, 0.0f,  1.0f,    0.0f, 1.0f, 0.0f,     0.0f, 20.0f,
+     1.0f, 0.0f,  1.0f,    0.0f, 1.0f, 0.0f,    20.0f, 20.0f,
+    -1.0f, 0.0f, -1.0f,    0.0f, 1.0f, 0.0f,     0.0f,  0.0f
 };
