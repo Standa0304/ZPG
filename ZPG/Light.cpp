@@ -5,7 +5,7 @@ Light::Light()
     position = glm::vec3(0.0f, 0.0f, 0.0f);
     color = glm::vec3(1.0f, 1.0f, 1.0f);
 
-    ambientStrength = 0.3f;
+    ambientStrength = 0.1f;
     diffuseStrength = 2.0f;
     specularStrength = 0.15f;
 

@@ -4,67 +4,24 @@
 #include "ResourceManager.h"
 #include "Skybox.h"
 #include <vector>
-#include "CompositeTransformation.h"
-#include "Rotation.h"
-#include <array>
-
-struct RandomFirefly
-{
-    DrawableObject* object;
-    glm::vec3 position;
-    glm::vec3 direction;
-    float speed;
-    float changeTimer;
-};
+#include "SpheresScene.h"
+#include "SolarSystemScene.h"
+#include "ForestScene.h"
+#include "LoginScene.h"
+#include "ClassroomScene.h"
 
 class SceneManager
 {
 private:
     ResourceManager* resources;
 
-    CompositeTransformation earthOrbitTransform;
-    CompositeTransformation earthLocalTransform;
-    CompositeTransformation moonLocalTransform;
-
-    Rotation* earthOrbitRotation = nullptr;
-    Rotation* earthSelfRotation = nullptr;
-    Rotation* moonOrbitRotation = nullptr;
-
-    Scene scene1;
-    Scene scene2;
-    Scene scene3;
-    Scene scene4;
-    Scene scene5;
+    SolarSystemScene scene1;
+    SpheresScene scene2;
+    ForestScene scene3;
+    LoginScene scene4;
+    ClassroomScene scene5;
 
     Scene* currentScene;
-    Skybox* skybox;
-
-    DrawableObject* earthObject;
-    DrawableObject* moonObject;
-    DrawableObject* shrekObject;
-    DrawableObject* fionaObject;
-    DrawableObject* initialFirefly;
-
-    std::vector<DrawableObject*> fireflies;
-    std::vector<RandomFirefly> randomFireflies;
-
-    glm::vec3 orbitingLightPosition;
-
-    glm::vec3 pointA;
-    glm::vec3 pointB;
-    int movementPointCount;
-    float movementStartTime;
-    bool movementStarted;
-
-    std::array<glm::vec3, 4> bezierPoints;
-    int bezierPointCount;
-    float bezierStartTime;
-    bool bezierMovementStarted;
-
-    std::array<glm::vec3, 7> splinePoints;
-    int splinePointCount;
-    float splineStartTime;
-    bool splineMovementStarted;
 
 public:
     SceneManager(ResourceManager* resources);
