@@ -1,40 +1,24 @@
 #pragma once
 
+#include <map>
+#include <string>
+
 #include "ShaderProgram.h"
 #include "ModelManager.h"
 
 class ResourceManager
 {
+private:
+    std::map<std::string, ShaderProgram*> shaders;
+    ModelManager modelManager;
+
 public:
     ResourceManager();
     ~ResourceManager();
 
     void createShaders();
 
-    ShaderProgram* getNormalProgram();
-    ShaderProgram* getBlueProgram();
-    ShaderProgram* getAmbientProgram();
-    ShaderProgram* getLambertProgram();
-    ShaderProgram* getPhongProgram();
-    ShaderProgram* getMultiPhongProgram();
-    ShaderProgram* getBlinnProgram();
-    ShaderProgram* getKouleProgram();
-    ShaderProgram* getTextureProgram();
-    ShaderProgram* getSkyboxProgram();
+    ShaderProgram* getShader(const std::string& name);
 
-    ModelManager& getModelManager();
-
-private:
-    ShaderProgram* normalProgram;
-    ShaderProgram* blueProgram;
-    ShaderProgram* ambientProgram;
-    ShaderProgram* lambertProgram;
-    ShaderProgram* phongProgram;
-    ShaderProgram* multiphongProgram;
-    ShaderProgram* blinnProgram;
-    ShaderProgram* kouleProgram;
-    ShaderProgram* textureProgram;
-    ShaderProgram* skyboxProgram;
-
-    ModelManager modelManager;
+    ModelManager* getModelManager();
 };
