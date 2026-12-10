@@ -23,6 +23,8 @@ void DrawableObject::draw()
 {
     shaderProgram->use();
 
+    material.apply(shaderProgram);
+
     if (texture != nullptr)
     {
         texture->bind(0);
@@ -49,4 +51,9 @@ int DrawableObject::getID() const
 glm::mat4 DrawableObject::getModelMatrix() const
 {
     return modelMatrix;
+}
+
+void DrawableObject::setMaterial(const Material& material)
+{
+    this->material = material;
 }

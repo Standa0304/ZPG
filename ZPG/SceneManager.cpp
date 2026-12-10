@@ -188,15 +188,28 @@ void SceneManager::createScenes()
 
     Model* sphereModel = modelManager.addModel((float*)sphere, sizeof(sphere), 6);
 
-    scene2.addObject(sphereModel, phongProgram, glm::vec3(-1.5f, 0.0f, 0.0f), glm::vec3(0.5f), 0.0f);
-    scene2.addObject(sphereModel, phongProgram, glm::vec3( 1.5f, 0.0f, 0.0f), glm::vec3(0.5f), 0.0f);
-    scene2.addObject(sphereModel, phongProgram, glm::vec3(0.0f,  0.0f, -1.5f), glm::vec3(0.5f), 0.0f);
-    scene2.addObject(sphereModel, phongProgram, glm::vec3(0.0f,  0.0f,  1.5f), glm::vec3(0.5f), 0.0f);
+    DrawableObject* sphere1 = scene2.addObject(sphereModel, phongProgram, glm::vec3(-1.5f, 0.0f, 0.0f), glm::vec3(0.5f), 0.0f);
+
+    DrawableObject* sphere2 = scene2.addObject(sphereModel, phongProgram, glm::vec3(1.5f, 0.0f, 0.0f), glm::vec3(0.5f), 0.0f);
+
+    DrawableObject* sphere3 = scene2.addObject(sphereModel, phongProgram, glm::vec3(0.0f, 0.0f, -1.5f), glm::vec3(0.5f), 0.0f);
+
+    DrawableObject* sphere4 = scene2.addObject(sphereModel, phongProgram, glm::vec3(0.0f, 0.0f, 1.5f), glm::vec3(0.5f), 0.0f);
+
+    Material matte(glm::vec3(0.06f), glm::vec3(1.0f, 0.2f, 0.2f), glm::vec3(0.05f), 8.0f);
+    Material plastic(glm::vec3(0.06f), glm::vec3(0.2f, 0.3f, 1.0f), glm::vec3(0.8f), 64.0f);
+    Material shiny(glm::vec3(0.06f), glm::vec3(0.2f, 1.0f, 0.3f), glm::vec3(1.0f), 128.0f);
+    Material neutral(glm::vec3(0.06f), glm::vec3(0.8f, 0.8f, 0.8f), glm::vec3(0.3f), 32.0f);
 
     Model* sunModel = modelManager.addModel((float*)sun, sizeof(sun), 9);
     Model* earthModel = modelManager.addModel((float*)earth, sizeof(earth), 9);
     Model* moonModel = modelManager.addModel((float*)moon, sizeof(moon), 9);
     Model* rocketModel = modelManager.addModel((float*)rocket, sizeof(rocket), 9);
+
+    sphere1->setMaterial(matte);
+    sphere2->setMaterial(plastic);
+    sphere3->setMaterial(shiny);
+    sphere4->setMaterial(neutral);
 
     earthObject = scene1.addObject(earthModel, phongProgram, glm::vec3(2.5f, 0.0f, 0.0f), glm::vec3(0.2f), 0.0f);
     moonObject = scene1.addObject(moonModel, phongProgram, glm::vec3(3.0f, 0.0f, 0.0f), glm::vec3(0.05f), 0.0f);
@@ -212,7 +225,7 @@ void SceneManager::createScenes()
     Model* bushModel = modelManager.addModel((float*)bushes, sizeof(bushes), 9);
 
     size_t treeGroup = scene3.addInstancedGroup(treeModel, textureProgram, treeTexture);
-    for (int i = 0; i < 150; i++)
+    for (int i = 0; i < 120; i++)
     {
         int randomX = -5000 + rand() % 10001;
         int randomZ = -5000 + rand() % 10001;

@@ -1,5 +1,14 @@
-
 #version 330 core
+
+struct Material
+{
+    vec3 ambient;
+    vec3 diffuse;
+    vec3 specular;
+    float shininess;
+};
+
+uniform Material material;
 
 in vec2 uv;
 in vec3 worldPosition;
@@ -47,7 +56,7 @@ void main()
     vec3 normal = normalize(worldNormal);
     vec3 viewDirection = normalize(viewPosition - worldPosition);
 
-    vec3 ambient = ambientStrength * objectColor;
+    vec3 ambient = ambientStrength * objectColor * material.ambient;
 
     vec3 result = ambient;
 
@@ -81,7 +90,7 @@ void main()
 
         float diff = max(dot(normal, lightDirection), 0.0);
 
-        vec3 diffuse = currentDiffuse * diff * lightColor * objectColor;
+        vec3 diffuse = currentDiffuse * diff * lightColor * objectColor * material.diffuse;
 
         vec3 reflectDirection = reflect(-lightDirection, normal);
 
@@ -89,10 +98,10 @@ void main()
 
         if (diff > 0.0)
         {
-            spec = pow(max(dot(viewDirection, reflectDirection), 0.0), 32.0);
+            spec = pow(max(dot(viewDirection, reflectDirection), 0.0), material.shininess);
         }
 
-        vec3 specular = currentSpecular * spec * specularColor;
+        vec3 specular = currentSpecular * spec * specularColor * material.specular;
 
         result += (diffuse + specular) * attenuation;
     }
@@ -113,7 +122,7 @@ void main()
 
         float spotDiff = max(dot(normal, spotLightDirection), 0.0);
 
-        vec3 spotDiffuse = diffuseStrength * spotDiff * spotColor * objectColor;
+        vec3 spotDiffuse = diffuseStrength * spotDiff * spotColor * objectColor * material.diffuse;
 
         vec3 spotReflectDirection = reflect(-spotLightDirection, normal);
 
@@ -121,10 +130,10 @@ void main()
 
         if (spotDiff > 0.0)
         {
-            spotSpec = pow(max(dot(viewDirection, spotReflectDirection), 0.0), 32.0);
+            spotSpec = pow(max(dot(viewDirection, spotReflectDirection), 0.0), material.shininess);
         }
 
-        vec3 spotSpecular = specularStrength * spotSpec * spotColor;
+        vec3 spotSpecular = specularStrength * spotSpec * spotColor * material.specular;
 
         float spotAttenuation = 1.0 / (constantAttenuation + linearAttenuation * spotDistance + quadraticAttenuation * spotDistance * spotDistance);
 

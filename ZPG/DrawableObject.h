@@ -15,7 +15,7 @@ private:
     Texture* texture;
     int id;
     glm::mat4 modelMatrix;
-    Material* material; 
+    Material material;
 
 public:
     DrawableObject(Model* model, ShaderProgram* shaderProgram, glm::vec3 position, glm::vec3 scale, float rotationY, Texture* texture);
@@ -24,4 +24,5 @@ public:
     glm::mat4 getModelMatrix() const;
     int getID() const;
     void setModelMatrix(glm::mat4 matrix);
+    void setMaterial(const Material& material);
 };
