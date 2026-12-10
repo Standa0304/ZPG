@@ -25,11 +25,49 @@
 #include "models/rocket.h"
 #include <cmath>
 
+glm::vec3 calculateBezier(
+    const std::array<glm::vec3, 4>& points, float t)
+{
+    float oneMinusT = 1.0f - t;
+
+    glm::vec3 position = oneMinusT * oneMinusT * oneMinusT * points[0] + 3.0f * oneMinusT * oneMinusT * t * points[1] + 3.0f * oneMinusT * t * t * points[2] + t * t * t * points[3];
+
+    return position;
+}
+
+glm::vec3 calculateBezierSpline(
+    const std::array<glm::vec3, 7>& points, float t)
+{
+    if (t <= 0.5f)
+    {
+        float localT = t * 2.0f;
+
+        std::array<glm::vec3, 4> firstSegment = {points[0], points[1], points[2], points[3]};
+
+        return calculateBezier(firstSegment, localT);
+    }
+    else
+    {
+        float localT = (t - 0.5f) * 2.0f;
+
+        std::array<glm::vec3, 4> secondSegment = {points[3], points[4], points[5], points[6]};
+
+        return calculateBezier(secondSegment, localT);
+    }
+}
+
 static bool scaleOnClick = false;
 static bool flashlightOn = false;
 static bool spawnFireflyOnClick = false;
 
-Application::Application() : window(nullptr), normalProgram(nullptr), blueProgram(nullptr), ambientProgram(nullptr), lambertProgram(nullptr), phongProgram(nullptr), multiphongProgram(nullptr), blinnProgram(nullptr), kouleProgram(nullptr), textureProgram(nullptr), skyboxProgram(nullptr), camera(nullptr), light(nullptr), skybox(nullptr), earthObject(nullptr), moonObject(nullptr), pointA(0.0f), pointB(0.0f), movementPointCount(0), settingMovementPoints(false), rightMousePressed(false), lastMouseX(0.0), lastMouseY(0.0), lastFrameTime(0.0f), lightUBO(0), currentScene(nullptr){}
+Application::Application() : window(nullptr), normalProgram(nullptr), blueProgram(nullptr),
+ambientProgram(nullptr), lambertProgram(nullptr), phongProgram(nullptr), multiphongProgram(nullptr), 
+blinnProgram(nullptr), kouleProgram(nullptr), textureProgram(nullptr), skyboxProgram(nullptr), camera(nullptr), 
+light(nullptr), skybox(nullptr), earthObject(nullptr), moonObject(nullptr), pointA(0.0f), pointB(0.0f), 
+shrekObject(nullptr), fionaObject(nullptr), bezierStartTime(0.0f), bezierMovementStarted(false), 
+splinePointCount(0), settingSplinePoints(false), splineStartTime(0.0f), splineMovementStarted(false), 
+movementPointCount(0), settingMovementPoints(false), rightMousePressed(false), lastMouseX(0.0), 
+lastMouseY(0.0), lastFrameTime(0.0f), lightUBO(0), currentScene(nullptr){}
 Application::~Application() {
     delete camera;
     delete light;
@@ -368,8 +406,8 @@ void Application::createScenes()
     );
 
     scene3.setSkybox(skybox);
-    scene3.addObject(shrekModel, textureProgram, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f), 0.0f, shrekTexture);
-    scene3.addObject(fionaModel, textureProgram, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f), 0.0f, fionaTexture);
+    shrekObject = scene3.addObject(shrekModel, textureProgram, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f), 0.0f, shrekTexture);
+    fionaObject = scene3.addObject(fionaModel, textureProgram, glm::vec3(1.0f, 0.0f, 0.0f), glm::vec3(1.0f), 0.0f, fionaTexture);
 
     Model* loginModel = modelManager.addModel((float*)loginVertices, sizeof(loginVertices), 6);
 
@@ -650,6 +688,70 @@ void Application::run() {
                         fireflies[1]->setModelMatrix(movingFireflyMatrix);
                     }
 
+                    if (bezierPointCount == 4 && !bezierMovementStarted)
+                    {
+                        bezierStartTime = time;
+                        bezierMovementStarted = true;
+                    }
+
+                    if (bezierPointCount == 4 &&
+                        bezierMovementStarted &&
+                        shrekObject != nullptr)
+                    {
+                        float elapsedTime = time - bezierStartTime;
+
+                        float movement = fmod(elapsedTime * 0.25f, 2.0f);
+
+                        float t;
+
+                        if (movement <= 1.0f)
+                        {
+                            t = movement;
+                        }
+                        else
+                        {
+                            t = 2.0f - movement;
+                        }
+
+                        glm::vec3 position = calculateBezier(bezierPoints, t);
+
+                        glm::mat4 shrekMatrix(1.0f);
+
+                        shrekMatrix = glm::translate(shrekMatrix, position);
+                        shrekMatrix = glm::scale(shrekMatrix, glm::vec3(1.0f));
+
+                        shrekObject->setModelMatrix(shrekMatrix);
+                    }
+
+                    if (splinePointCount == 7 && !splineMovementStarted)
+                    {
+                        splineStartTime = time;
+                        splineMovementStarted = true;
+                    }
+
+                    if (splinePointCount == 7 &&
+                        splineMovementStarted &&
+                        fionaObject != nullptr)
+                    {
+                        float elapsedTime = time - splineStartTime;
+
+                        float movement = fmod(elapsedTime * 0.25f, 2.0f);
+
+                        float t;
+
+                        if (movement <= 1.0f)
+                            t = movement;
+                        else
+                            t = 2.0f - movement;
+
+                        glm::vec3 position = calculateBezierSpline(splinePoints, t);
+
+                        glm::mat4 fionaMatrix(1.0f);
+                        fionaMatrix = glm::translate(fionaMatrix, position);
+                        fionaMatrix = glm::scale(fionaMatrix, glm::vec3(1.0f));
+
+                        fionaObject->setModelMatrix(fionaMatrix);
+                    }
 
                     currentScene->draw();
 
@@ -708,7 +810,30 @@ void Application::key_callback(GLFWwindow* window, int key, int scancode, int ac
             spawnFireflyOnClick = false;
             scaleOnClick = false;
         }
+        if (key == GLFW_KEY_K)
+        {
+            application->settingBezierPoints = true;
+            application->bezierPointCount = 0;
 
+            application->settingMovementPoints = false;
+
+            application->settingSplinePoints = false;
+            application->settingMovementPoints = false;
+
+            spawnFireflyOnClick = false;
+            scaleOnClick = false;
+        }
+        if (key == GLFW_KEY_L)
+        {
+            application->settingSplinePoints = true;
+            application->splinePointCount = 0;
+
+            application->settingBezierPoints = false;
+            application->settingMovementPoints = false;
+
+            spawnFireflyOnClick = false;
+            scaleOnClick = false;
+        }
         if (key == GLFW_KEY_B)
         {
             application->settingMovementPoints = false;
@@ -816,7 +941,59 @@ void Application::button_callback(GLFWwindow* window, int button, int action, in
         glReadPixels(x, newy, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
         glReadPixels(x, newy, 1, 1, GL_STENCIL_INDEX, GL_UNSIGNED_INT, &index);
         
-        if (application->settingMovementPoints)
+        if (application->settingSplinePoints)
+        {
+            glm::mat4 view = application->camera->getViewMatrix();
+
+            float aspectRatio = (float)width / (float)height;
+            glm::mat4 projection = application->camera->getProjectionMatrix(aspectRatio);
+
+            glm::vec4 viewPort(0, 0, width, height);
+
+            if (depth >= 1.0f)
+                return;
+
+            glm::vec3 position = glm::unProject(glm::vec3(x, newy, depth), view, projection, viewPort);
+
+            if (application->splinePointCount < 7)
+            {
+                application->splinePoints[application->splinePointCount] = position;
+                application->splinePointCount++;
+
+                if (application->splinePointCount == 7)
+                {
+                    application->settingSplinePoints = false;
+                    application->splineMovementStarted = false;
+                }
+            }
+        }
+
+        else if (application->settingBezierPoints)
+        {
+            glm::mat4 view = application->camera->getViewMatrix();
+
+            float aspectRatio = (float)width / (float)height;
+            glm::mat4 projection = application->camera->getProjectionMatrix(aspectRatio);
+
+            glm::vec4 viewPort(0, 0, width, height);
+
+            if (depth >= 1.0f)
+            return;
+
+            glm::vec3 position = glm::unProject(glm::vec3(x, newy, depth), view, projection, viewPort);
+
+            if (application->bezierPointCount < 4)
+            {
+            application->bezierPoints[application->bezierPointCount] = position;
+            application->bezierPointCount++;
+                if (application->bezierPointCount == 4)
+                {
+                application->settingBezierPoints = false;
+                application->bezierMovementStarted = false;
+                }
+            }
+        }
+        else if (application->settingMovementPoints)
         {
             glm::mat4 view = application->camera->getViewMatrix();
 

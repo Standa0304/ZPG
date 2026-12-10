@@ -18,6 +18,7 @@
 #include "Light.h"
 #include "Skybox.h"
 #include <vector>
+#include <array>
 
 struct LightData
 {
@@ -67,6 +68,18 @@ private:
     DrawableObject* moonObject;
     glm::vec3 pointA;
     glm::vec3 pointB;
+    std::array<glm::vec3, 4> bezierPoints;
+    int bezierPointCount;
+    bool settingBezierPoints;
+    DrawableObject* shrekObject;
+    DrawableObject* fionaObject;
+    float bezierStartTime;
+    bool bezierMovementStarted;
+    std::array<glm::vec3, 7> splinePoints;
+    int splinePointCount;
+    bool settingSplinePoints;
+    float splineStartTime;
+    bool splineMovementStarted;
     int movementPointCount;
     bool settingMovementPoints;
 
