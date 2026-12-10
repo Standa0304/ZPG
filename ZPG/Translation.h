@@ -10,6 +10,6 @@ private:
 
 public:
     Translation(glm::vec3 position);
-
+    void setPosition(glm::vec3 position);
     glm::mat4 getMatrix() const override;
 };

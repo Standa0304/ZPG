@@ -32,7 +32,7 @@ void DrawableObject::draw()
     }
 
     shaderProgram->setUniform("useInstancing", false);
-    shaderProgram->setUniform("modelMatrix", modelMatrix);
+    shaderProgram->setUniform("modelMatrix", getModelMatrix());
 
     model->draw();
 }
@@ -41,6 +41,9 @@ void DrawableObject::draw()
 void DrawableObject::setModelMatrix(glm::mat4 matrix)
 {
     modelMatrix = matrix;
+
+    transformation = nullptr;
+    parentTransformation = nullptr;
 }
 
 int DrawableObject::getID() const
@@ -50,10 +53,28 @@ int DrawableObject::getID() const
 
 glm::mat4 DrawableObject::getModelMatrix() const
 {
+    if (transformation != nullptr)
+    {
+        glm::mat4 matrix = transformation->getMatrix();
+
+        if (parentTransformation != nullptr)
+        {
+            matrix = parentTransformation->getMatrix() * matrix;
+        }
+
+        return matrix;
+    }
+
     return modelMatrix;
 }
 
 void DrawableObject::setMaterial(const Material& material)
 {
     this->material = material;
+}
+
+void DrawableObject::setTransformation(CompositeTransformation* transformation, const Transformation* parentTransformation)
+{
+    this->transformation = transformation;
+    this->parentTransformation = parentTransformation;
 }

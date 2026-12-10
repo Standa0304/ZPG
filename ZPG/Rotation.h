@@ -11,6 +11,6 @@ private:
 
 public:
     Rotation(float angle, glm::vec3 axis);
-
+    void setAngle(float angle);
     glm::mat4 getMatrix() const override;
 };

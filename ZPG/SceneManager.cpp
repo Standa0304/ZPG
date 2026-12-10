@@ -22,6 +22,10 @@
 #include "models/arm_cushion_plates.h"
 #include "models/rocket.h"
 #include <cstdlib>
+#include "CompositeTransformation.h"
+#include "Rotation.h"
+#include "Translation.h"
+#include "Scaling.h"
 
 static glm::vec3 calculateBezier(
     const std::array<glm::vec3, 4>& points, float t)
@@ -211,8 +215,33 @@ void SceneManager::createScenes()
     sphere3->setMaterial(shiny);
     sphere4->setMaterial(neutral);
 
+
+    earthOrbitTransform.addTransformation(earthOrbitRotation = new Rotation(0.0f, glm::vec3(0, 1, 0)));
+
+    earthOrbitTransform.addTransformation(new Translation(glm::vec3(4.0f, 0.0f, 0.0f)));
+
+
+    earthLocalTransform.addTransformation(earthSelfRotation = new Rotation(0.0f, glm::vec3(0, 1, 0)));
+
+    earthLocalTransform.addTransformation(new Scaling(glm::vec3(0.4f)));
+
+
+    moonLocalTransform.addTransformation(moonOrbitRotation = new Rotation(0.0f, glm::vec3(0, 1, 0)));
+
+    moonLocalTransform.addTransformation(new Translation(glm::vec3(0.5f, 0.0f, 0.0f)));
+
+    moonLocalTransform.addTransformation(new Scaling(glm::vec3(0.1f)));
+
+
     earthObject = scene1.addObject(earthModel, phongProgram, glm::vec3(2.5f, 0.0f, 0.0f), glm::vec3(0.2f), 0.0f);
+
     moonObject = scene1.addObject(moonModel, phongProgram, glm::vec3(3.0f, 0.0f, 0.0f), glm::vec3(0.05f), 0.0f);
+
+
+    earthObject->setTransformation(&earthLocalTransform, &earthOrbitTransform);
+
+    moonObject->setTransformation(&moonLocalTransform, &earthOrbitTransform);
+
     scene1.addObject(sunModel, normalProgram, glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.5f), 0.0f);
     scene1.addObject(rocketModel, lambertProgram, glm::vec3(3.2f, 0.0f, 0.0f), glm::vec3(0.1f), glm::radians(70.0f));
     Model* treeModel = modelManager.addModel((float*)tree, sizeof(tree), 8);
@@ -378,35 +407,11 @@ void SceneManager::update(float deltaTime, float currentTime)
 {
     if (currentScene == &scene1)
     {
-        float earthSpeed = currentTime * 1.0f;
-        float earthSpeedAxis = currentTime * 0.2f;
-        float moonSpeed = currentTime * 0.2f;
+        earthOrbitRotation->setAngle(currentTime * 1.0f);
 
-        glm::mat4 earthMatrix(1.0f);
+        earthSelfRotation->setAngle(currentTime * 0.2f);
 
-        earthMatrix = glm::rotate(earthMatrix, earthSpeed, glm::vec3(0.0f, 1.0f, 0.0f));
-
-        earthMatrix = glm::translate(earthMatrix, glm::vec3(4.0f, 0.0f, 0.0f));
-
-        earthMatrix = glm::rotate(earthMatrix, earthSpeedAxis, glm::vec3(0.0f, 1.0f, 0.0f));
-
-        earthMatrix = glm::scale(earthMatrix, glm::vec3(0.4f));
-
-        earthObject->setModelMatrix(earthMatrix);
-
-        glm::mat4 moonMatrix(1.0f);
-
-        moonMatrix = glm::rotate(moonMatrix, earthSpeed, glm::vec3(0.0f, 1.0f, 0.0f));
-
-        moonMatrix = glm::translate(moonMatrix, glm::vec3(4.0f, 0.0f, 0.0f));
-
-        moonMatrix = glm::rotate(moonMatrix, moonSpeed, glm::vec3(0.0f, 1.0f, 0.0f));
-
-        moonMatrix = glm::translate(moonMatrix, glm::vec3(0.5f, 0.0f, 0.0f));
-
-        moonMatrix = glm::scale(moonMatrix, glm::vec3(0.1f));
-
-        moonObject->setModelMatrix(moonMatrix);
+        moonOrbitRotation->setAngle(currentTime * 0.2f);
     }
 
     if (currentScene == &scene3)

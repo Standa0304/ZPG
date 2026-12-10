@@ -10,6 +10,6 @@ private:
 
 public:
     Scaling(glm::vec3 size);
-
+    void setSize(glm::vec3 size);
     glm::mat4 getMatrix() const override;
 };

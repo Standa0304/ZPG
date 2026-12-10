@@ -4,6 +4,9 @@
 #include "ResourceManager.h"
 #include "Skybox.h"
 #include <vector>
+#include "CompositeTransformation.h"
+#include "Rotation.h"
+#include <array>
 
 struct RandomFirefly
 {
@@ -18,6 +21,14 @@ class SceneManager
 {
 private:
     ResourceManager* resources;
+
+    CompositeTransformation earthOrbitTransform;
+    CompositeTransformation earthLocalTransform;
+    CompositeTransformation moonLocalTransform;
+
+    Rotation* earthOrbitRotation = nullptr;
+    Rotation* earthSelfRotation = nullptr;
+    Rotation* moonOrbitRotation = nullptr;
 
     Scene scene1;
     Scene scene2;

@@ -1,3 +1,27 @@
-1. Přidáno použití více světlených zdrojů,  pomoci UBO bufferu. Baterka, světluška, měsíc, svíčka. 
-2. Immplementována baterka, osvětlující určitou část ve směru pohledu hráče, Pomocí smoothstep vyhlazené okraje kuželu světla
-3. Připravena scéna v nočním lese, interaktivní prvky, více světel, snad dostatečně realistický vzhled stromů, keřů, země, nebe
+Zpracovaná témata
+
+Osvětlovací modely (Lambert, Phong, Blinnův–Phongův) - Zpracovány všechny 4 typy, v samostatných fragment shaderech, použít ve scénách pouze phongův osvětlovací model
+Modelovací transformace - 
+Zobrazovací transformace - 
+Projekční transformace - 
+Skládání transformací - 
+Afinní a projektivní prostor - 
+Textury (UV souřadnice, mapování) - 
+Skybox (skydome) - 
+Základní typy světel (bodové, směrové, reflektor) - 
+Reflektor (baterka) - 
+Materiál - 
+Více shader programů - 
+Identifikace objektů (picking) - 
+Unproject - 
+Řešení viditelnosti (Z-buffer, malířův algoritmus) - zpracován a zakomponován Z-buffer 
+Popis a načítání modelů - 
+Generovaný model loginu - Pomocí AI skriptu a blenderu vygenerován model loginu a přidán do scény 5
+Bézierová křivka - 
+Spline křivky - 
+Instancing - 
+
+Nezpracovaná témata
+
+
+Zpracovaná témata mimo probranou látku
