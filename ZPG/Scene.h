@@ -13,6 +13,15 @@ class Scene
 private:
     std::vector<DrawableObject*> objects;
 
+    struct InstancedGroup
+    {
+        Model* model;
+        ShaderProgram* shaderProgram;
+        Texture* texture;
+        std::vector<glm::mat4> matrices;
+    };
+
+    std::vector<InstancedGroup> instancedGroups;
 public:
     Scene();
     ~Scene();
@@ -22,6 +31,9 @@ public:
     void draw();
 
     Skybox* skybox = nullptr;
+
+    size_t addInstancedGroup(Model* model, ShaderProgram* shaderProgram, Texture* texture);
+    void addInstanceToGroup(size_t groupIndex, glm::mat4 matrix);
 
     void setSkybox(Skybox* skybox);
     Skybox* getSkybox();

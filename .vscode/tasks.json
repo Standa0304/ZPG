@@ -25,6 +25,7 @@
                 "${workspaceFolder}/ZPG/ResourceManager.cpp",
                 "${workspaceFolder}/ZPG/SceneManager.cpp",
                 "${workspaceFolder}/ZPG/InputManager.cpp",
+                "${workspaceFolder}/ZPG/Material.cpp",
 
                 "-I${workspaceFolder}/libraries",
                 "-I${workspaceFolder}/libraries/glfw-3.5.1.bin.MACOS/include",

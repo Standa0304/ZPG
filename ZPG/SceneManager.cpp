@@ -211,17 +211,22 @@ void SceneManager::createScenes()
 
     Model* bushModel = modelManager.addModel((float*)bushes, sizeof(bushes), 9);
 
-    for (int i = 0; i < 120; i++)
+    size_t treeGroup = scene3.addInstancedGroup(treeModel, textureProgram, treeTexture);
+    for (int i = 0; i < 150; i++)
     {
-        int randomX = -2000 + rand() % 4001;
-        int randomZ = -2000 + rand() % 4001;
+        int randomX = -5000 + rand() % 10001;
+        int randomZ = -5000 + rand() % 10001;
         int randomScale = 10 + rand() % 31;
 
         float randX = randomX / 100.0f;
         float randZ = randomZ / 100.0f;
         float randScale = randomScale / 100.0f;
 
-        scene3.addObject(treeModel, textureProgram, glm::vec3(randX, 0.0f, randZ), glm::vec3(randScale), 0.0f, treeTexture);
+        glm::mat4 matrix(1.0f);
+        matrix = glm::translate(matrix, glm::vec3(randX, 0.0f, randZ));
+        matrix = glm::scale(matrix, glm::vec3(randScale));
+
+        scene3.addInstanceToGroup(treeGroup, matrix);
     }
 
     for (int i = 0; i < 80; i++)
@@ -270,7 +275,7 @@ void SceneManager::createScenes()
         randomFireflies.push_back(firefly);
     }
 
-    scene3.addObject(plainModel, textureProgram, glm::vec3(0.0f, -0.05f, 0.0f), glm::vec3(20.0f, 1.0f, 20.0f), 0.0f, plainTexture);
+    scene3.addObject(plainModel, textureProgram, glm::vec3(0.0f, -0.05f, 0.0f), glm::vec3(50.0f, 1.0f, 50.0f), 0.0f, plainTexture);
 
     scene3.addObject(clockObjectModel, blueProgram, glm::vec3(3.0f, 1.0f, 2.0f), glm::vec3(0.2f, 0.2f, -0.2f), 0.0f);
 

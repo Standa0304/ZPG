@@ -1,6 +1,9 @@
 #pragma once
+
 #include <cstddef>
+#include <vector>
 #include <glad/gl.h>
+#include <glm/glm.hpp>
 
 class Model{
 private:
@@ -12,6 +15,7 @@ private:
     size_t stride;
 
     bool instanceAttributesConfigured;
+    bool instanceDataUploaded;
 
 public:
     Model(float* vertices, size_t size, size_t stride);

@@ -29,7 +29,7 @@ void DrawableObject::draw()
         shaderProgram->setUniform("textureUnitID", 0);
     }
 
-
+    shaderProgram->setUniform("useInstancing", false);
     shaderProgram->setUniform("modelMatrix", modelMatrix);
 
     model->draw();
