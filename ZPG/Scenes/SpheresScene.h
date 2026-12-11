@@ -1,8 +1,7 @@
-
 #pragma once
 
 #include "BaseScene.h"
-#include "Material.h"
+#include "../Material.h"
 
 class SpheresScene : public BaseScene
 {

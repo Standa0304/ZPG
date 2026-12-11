@@ -1,10 +1,10 @@
 #include "SolarSystemScene.h"
-#include "models/sun.h"
-#include "models/earth.h"
-#include "models/moon.h"
-#include "models/rocket.h"
-#include "Translation.h"
-#include "Scaling.h"
+#include "../models/sun.h"
+#include "../models/earth.h"
+#include "../models/moon.h"
+#include "../models/rocket.h"
+#include "../Translation.h"
+#include "../Scaling.h"
 
 SolarSystemScene::SolarSystemScene(ResourceManager* resources)
     : BaseScene(resources)

@@ -323,33 +323,35 @@ void Application::createLightUBO()
 
 void Application::updateLightUBO()
 {
-    std::vector<RandomFirefly>& randomFireflies = sceneManager.getRandomFireflies();
-
     LightData lights[5] = {};
 
     lights[0].position = glm::vec4(light->getPosition(), 1.0f);
     lights[0].diffuse = glm::vec4(light->getColor(), 1.0f);
     lights[0].specular = glm::vec4(light->getColor(), 1.0f);
 
-    lights[1].position = glm::vec4(randomFireflies[0].position, 1.0f);
-    lights[1].diffuse = glm::vec4(0.9f, 0.65f, 0.2f, 1.0f);
-    lights[1].specular = glm::vec4(0.5f, 0.4f, 0.15f, 1.0f);
+    if (sceneManager.getCurrentScene() == sceneManager.getScene(3))
+    {
+        std::vector<RandomFirefly>& randomFireflies =
+            sceneManager.getRandomFireflies();
 
-    lights[2].position = glm::vec4(randomFireflies[1].position, 1.0f);
-    lights[2].diffuse = glm::vec4(0.2f, 0.7f, 1.0f, 1.0f);
-    lights[2].specular = glm::vec4(0.15f, 0.5f, 0.8f, 1.0f);
+        lights[1].position = glm::vec4(randomFireflies[0].position, 1.0f);
+        lights[1].diffuse = glm::vec4(0.9f, 0.65f, 0.2f, 1.0f);
+        lights[1].specular = glm::vec4(0.5f, 0.4f, 0.15f, 1.0f);
 
-    lights[3].position = glm::vec4(10.0f, 2.5f, -8.0f, 1.0f);
-    lights[3].diffuse = glm::vec4(1.0f, 0.55f, 0.20f, 1.0f);
-    lights[3].specular = glm::vec4(1.0f, 0.75f, 0.40f, 1.0f);
+        lights[2].position = glm::vec4(randomFireflies[1].position, 1.0f);
+        lights[2].diffuse = glm::vec4(0.2f, 0.7f, 1.0f, 1.0f);
+        lights[2].specular = glm::vec4(0.15f, 0.5f, 0.8f, 1.0f);
 
-   // lights[4].position = glm::vec4(0.0f, -1.0f, 0.0f, 0.0f);
-   // lights[4].diffuse = glm::vec4(0.25f, 0.3f, 0.55f, 1.0f);
-   // lights[4].specular = glm::vec4(0.15f, 0.2f, 0.4f, 1.0f);
+        lights[3].position = glm::vec4(10.0f, 2.5f, -8.0f, 1.0f);
+        lights[3].diffuse = glm::vec4(1.0f, 0.55f, 0.20f, 1.0f);
+        lights[3].specular = glm::vec4(1.0f, 0.75f, 0.40f, 1.0f);
+
+    // lights[4].position = glm::vec4(0.0f, -1.0f, 0.0f, 0.0f);
+    // lights[4].diffuse = glm::vec4(0.25f, 0.3f, 0.55f, 1.0f);
+    // lights[4].specular = glm::vec4(0.15f, 0.2f, 0.4f, 1.0f);
+    }
 
     glBindBuffer(GL_UNIFORM_BUFFER, lightUBO);
-
     glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(lights), lights);
-
     glBindBuffer(GL_UNIFORM_BUFFER, 0);
 }

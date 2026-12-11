@@ -1,6 +1,6 @@
 #include "LoginScene.h"
 
-#include "models/login.h"
+#include "../models/login.h"
 
 LoginScene::LoginScene(ResourceManager* resources)
     : BaseScene(resources)

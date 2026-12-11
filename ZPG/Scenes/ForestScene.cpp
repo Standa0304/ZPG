@@ -6,14 +6,14 @@
 #include <cmath>
 #include <cstdlib>
 
-#include "models/sphere.h"
-#include "models/tree.h"
-#include "models/bushes.h"
-#include "models/candle.h"
-#include "models/plain.h"
-#include "models/clock.h"
-#include "models/shrek/shrek.h"
-#include "models/shrek/fiona.h"
+#include "../models/sphere.h"
+#include "../models/tree.h"
+#include "../models/bushes.h"
+#include "../models/candle.h"
+#include "../models/plain.h"
+#include "../models/clock.h"
+#include "../models/shrek/shrek.h"
+#include "../models/shrek/fiona.h"
 
 static glm::vec3 calculateBezier(const std::array<glm::vec3, 4>& points, float t)
 {

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "BaseScene.h"
-#include "Skybox.h"
+#include "../Skybox.h"
 
 #include <vector>
 #include <array>

@@ -1,27 +1,28 @@
 Zpracovaná témata
 
 Osvětlovací modely (Lambert, Phong, Blinnův–Phongův) - Zpracovány všechny 4 typy, v samostatných fragment shaderech, použít ve scénách pouze phongův osvětlovací model
-Modelovací transformace - 
-Zobrazovací transformace - 
-Projekční transformace - 
-Skládání transformací - 
-Afinní a projektivní prostor - 
-Textury (UV souřadnice, mapování) - 
-Skybox (skydome) - 
-Základní typy světel (bodové, směrové, reflektor) - 
-Reflektor (baterka) - 
-Materiál - 
-Více shader programů - 
-Identifikace objektů (picking) - 
-Unproject - 
+Modelovací transformace - Implementovány modelovací transformace pomocí glm
+Zobrazovací transformace - Přidána Kamera, který převádí souřadnice objektů ze svěštového souřadného systému do kamerového
+Projekční transformace - perspektivní projektce pomocí glm, nastaveny parametry pro zorny uhelm pomer stran ořezávací roviny, řešeno ve třídě kamera
+Skládání transformací - Skládání transformací přes maticové násobení a využit návrhový vzor kompozit, 
+Afinní a projektivní prostor - Projektivní transformace pro perpektivní zobrazení scény, využití homogeních souřadnic a maticových transformací pro převod souřadníc
+Textury (UV souřadnice, mapování) - Načítání a mapování textur na modely pomocí UV souřadnic, obstarává třída Texture
+Skybox (skydome) - Implementován skybox krychle z 6 textur
+Základní typy světel (bodové, směrové, reflektor) - Světla řeší třída Light, přidány více typů, podle vlastností jako pozice směr... a předáno do shaderu
+Reflektor (baterka) - Baterka navázána na směr pohledu (kameru) lze vypínat zapínat, pomocí smoothstep hladký přechod mezi osvetlenou a neosvetlenou části
+Materiál - Třída materiál, která uchovává a je přidána objektům a určuje, ambientni diffuzní a spekulární složku a hodnotu shinnines
+Více shader programů - Pro Textury, Phong, blinn, pro scenu koulí, světla atd 
+Identifikace objektů (picking) - identifikace pomocé stencil bufferu, mazání objektů ze scény
+Unproject - Implementován převod pozice ze souřadnic obrazovky do světového prostoru, např pro přidávání světlušek
 Řešení viditelnosti (Z-buffer, malířův algoritmus) - zpracován a zakomponován Z-buffer 
-Popis a načítání modelů - 
+Popis a načítání modelů - Načítání modelu řeší třída Model (VBO, VAO) a ModelManager která spravuje geometrii objektů
 Generovaný model loginu - Pomocí AI skriptu a blenderu vygenerován model loginu a přidán do scény 5
-Bézierová křivka - 
-Spline křivky - 
-Instancing - 
+Bézierová křivka - Výpočet bezierovy křivky dle předpisu 
+Spline křivky - Přidán výpočet Bezierove spline křivky složené z více úseků, definované větším počtem bodů
+Instancing - Vykreslování většího množství stejného objektu se stejnou geometrii s rozdílem v transformačních maticích, upraven pro to Model a Scéna
 
 Nezpracovaná témata
 
 
 Zpracovaná témata mimo probranou látku
+UBO - Data o světlech jsou do shaderu předány pomocí uniform buffer object

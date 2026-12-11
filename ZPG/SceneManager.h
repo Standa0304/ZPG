@@ -4,11 +4,11 @@
 #include "ResourceManager.h"
 #include "Skybox.h"
 #include <vector>
-#include "SpheresScene.h"
-#include "SolarSystemScene.h"
-#include "ForestScene.h"
-#include "LoginScene.h"
-#include "ClassroomScene.h"
+#include "Scenes/SpheresScene.h"
+#include "Scenes/SolarSystemScene.h"
+#include "Scenes/ForestScene.h"
+#include "Scenes/LoginScene.h"
+#include "Scenes/ClassroomScene.h"
 
 class SceneManager
 {

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Scene.h"
-#include "ResourceManager.h"
+#include "../Scene.h"
+#include "../ResourceManager.h"
 
 class BaseScene
 {

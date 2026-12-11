@@ -1,8 +1,8 @@
 #pragma once
 
 #include "BaseScene.h"
-#include "CompositeTransformation.h"
-#include "Rotation.h"
+#include "../CompositeTransformation.h"
+#include "../Rotation.h"
 
 class SolarSystemScene : public BaseScene
 {

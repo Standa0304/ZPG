@@ -1,11 +1,11 @@
 #include "ClassroomScene.h"
 
-#include "models/orangechair.h"
-#include "models/sm_door.h"
-#include "models/sm_eb408.h"
-#include "models/sm_table.h"
-#include "models/sm_whiteboard.h"
-#include "models/arm_cushion_plates.h"
+#include "../models/orangechair.h"
+#include "../models/sm_door.h"
+#include "../models/sm_eb408.h"
+#include "../models/sm_table.h"
+#include "../models/sm_whiteboard.h"
+#include "../models/arm_cushion_plates.h"
 
 #include <glm/gtc/matrix_transform.hpp>
 

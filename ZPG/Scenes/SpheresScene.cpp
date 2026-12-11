@@ -1,7 +1,7 @@
 
 #include "SpheresScene.h"
 
-#include "models/sphere.h"
+#include "../models/sphere.h"
 
 SpheresScene::SpheresScene(ResourceManager* resources)
     : BaseScene(resources)
